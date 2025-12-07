@@ -1,0 +1,36 @@
+-- 2-Minute Loading Screen With Progress Bar
+
+local gui = script.Parent.Parent
+local frame = script.Parent
+local label = frame:WaitForChild("TextLabel")
+local bar = frame:WaitForChild("ProgressBar")
+local fill = bar:WaitForChild("Fill")
+
+gui.ResetOnSpawn = false
+
+local TOTAL_TIME = 120 -- 2 minutes
+local steps = 100
+local delay_per_step = TOTAL_TIME / steps
+
+for i = 1, steps do
+    local percent = i
+
+    -- Update bar
+    fill.Size = UDim2.new(percent / 100, 0, 1, 0)
+
+    -- Update text
+    label.Text = "Loading... " .. percent .. "%"
+
+    task.wait(delay_per_step)
+end
+
+-- Fade out animation
+for t = 1, 20 do
+    frame.BackgroundTransparency += 0.05
+    label.TextTransparency += 0.05
+    bar.BackgroundTransparency += 0.05
+    fill.BackgroundTransparency += 0.05
+    task.wait(0.05)
+end
+
+gui.Enabled = false
